@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neon Rift – Tower Defense for iPhone</title>
+<meta name="description" content="Neon Rift is a neon sci-fi tower defense game for iPhone: 24 levels, nine towers that each split into two specialisations, perk cards, a tech tree and three bosses. Coming soon.">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://ftronnbe.github.io/neon-rift-public-web/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ftronnbe.github.io/neon-rift-public-web/">
+<meta property="og:title" content="Neon Rift – Tower Defense for iPhone"><meta property="og:site_name" content="Neon Rift"><meta property="og:description" content="The rift is open. Light it up. A neon tower defense game with nine towers, perk cards and three bosses.">
+<meta property="og:image" content="https://ftronnbe.github.io/neon-rift-public-web/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/oxanium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/film-wide.webp" as="image" type="image/webp" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="assets/video/film-tall.webp" as="image" type="image/webp" media="(max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="styles.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ftronnbe.github.io/neon-rift-public-web/#flipware","name":"Flipware","url":"https://flipware.se/","email":"hello@flipware.se","address":{"@type":"PostalAddress","addressCountry":"SE"}},{"@type":"WebSite","@id":"https://ftronnbe.github.io/neon-rift-public-web/#site","name":"Neon Rift","url":"https://ftronnbe.github.io/neon-rift-public-web/","publisher":{"@id":"https://ftronnbe.github.io/neon-rift-public-web/#flipware"}},{"@type":["VideoGame","MobileApplication"],"@id":"https://ftronnbe.github.io/neon-rift-public-web/#game","name":"Neon Rift","url":"https://ftronnbe.github.io/neon-rift-public-web/","description":"Neon Rift is a neon sci-fi tower defense game for iPhone: 24 levels, nine towers that each split into two specialisations, perk cards, a tech tree and three bosses.","image":"https://ftronnbe.github.io/neon-rift-public-web/assets/img/og.jpg","applicationCategory":"GameApplication","operatingSystem":"iOS","gamePlatform":"iOS","genre":["Strategy","Tower defense"],"playMode":"SinglePlayer","inLanguage":["en","de","es","fr","it","ja","ko","pt-BR","tr","zh-Hant"],"author":{"@id":"https://ftronnbe.github.io/neon-rift-public-web/#flipware"},"publisher":{"@id":"https://ftronnbe.github.io/neon-rift-public-web/#flipware"}}]}</script>
+<script>document.documentElement.className = 'js';</script>
+<script src="main.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<section class="hero" aria-labelledby="name">
+  <div class="film" aria-hidden="true">
+    <div class="layer par" style="--d:.4" data-depth=".4">
+      <!-- the game's own title scene, recorded without its name and button (tools/capture.sh); portrait screens get a portrait recording -->
+      <video id="film" muted loop playsinline preload="auto" disablepictureinpicture>
+        <source src="assets/video/film-tall.hevc.mp4" type='video/mp4; codecs="hvc1"' media="(max-aspect-ratio: 1/1)">
+        <source src="assets/video/film-tall.mp4" type="video/mp4" media="(max-aspect-ratio: 1/1)">
+        <source src="assets/video/film-wide.hevc.mp4" type='video/mp4; codecs="hvc1"'>
+        <source src="assets/video/film-wide.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+  <button type="button" class="filmctl" id="filmctl" aria-pressed="false" aria-label="Pause the film" hidden><i aria-hidden="true"></i></button>
+  <div class="bits" aria-hidden="true">
+    <img class="bit par w" src="assets/img/towers/tesla.webp" srcset="assets/img/towers/tesla.webp 1x, assets/img/towers/tesla@2x.webp 2x" alt="" loading="lazy" style="--d:-0.35;--s:92px;--r:-8deg;left:7%;top:72%" data-depth="-0.35">
+    <img class="bit par w" src="assets/img/towers/missile.webp" srcset="assets/img/towers/missile.webp 1x, assets/img/towers/missile@2x.webp 2x" alt="" loading="lazy" style="--d:-0.6;--s:112px;--r:7deg;right:8%;top:76%" data-depth="-0.6">
+    <img class="bit par" src="assets/img/towers/cryo.webp" srcset="assets/img/towers/cryo.webp 1x, assets/img/towers/cryo@2x.webp 2x" alt="" loading="lazy" style="--d:-0.75;--s:74px;--r:-12deg;right:3%;top:95%" data-depth="-0.75">
+  </div>
+  <div class="title par" style="--d:-.1" data-depth="-.1">
+    <h1 id="name"><span>Neon</span> <span>Rift</span></h1>
+    <p class="tagline">The rift is open. <em>Light it up.</em></p>
+    <div class="ctas">
+      <a class="store" href="#" data-store="ios"><img src="assets/img/badges/app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+    </div>
+    <p class="hint" data-soon>Coming soon to iPhone</p>
+  </div>
+</section>
+
+<section class="look" aria-labelledby="look-h">
+  <div class="bits" aria-hidden="true">
+    <img class="bit par w" src="assets/img/towers/lance.webp" srcset="assets/img/towers/lance.webp 1x, assets/img/towers/lance@2x.webp 2x" alt="" loading="lazy" style="--d:0.35;--s:88px;--r:-9deg;left:3%;top:6%" data-depth="0.35">
+    <img class="bit par w" src="assets/img/towers/nuke.webp" srcset="assets/img/towers/nuke.webp 1x, assets/img/towers/nuke@2x.webp 2x" alt="" loading="lazy" style="--d:0.6;--s:118px;--r:8deg;right:3%;top:1%" data-depth="0.6">
+    <img class="bit par" src="assets/img/towers/mortar.webp" srcset="assets/img/towers/mortar.webp 1x, assets/img/towers/mortar@2x.webp 2x" alt="" loading="lazy" style="--d:0.5;--s:76px;--r:-14deg;left:2%;top:86%" data-depth="0.5">
+  </div>
+  <div class="wrap">
+    <div class="words rv">
+      <p class="eyebrow">The situation</p>
+      <h2 id="look-h">More build spots <em>than money</em></h2>
+      <p class="verse">Swarms and war machines pour out of the rift and march down a glowing road toward your Core. All that stands in the way is what you build: blasters, mortars, tesla coils, a lance that burns hotter the longer it holds on.</p>
+      <p class="verse">Every level has more places to build than you can afford, so each one is a question of where and what. Towers grow through three tiers, then split into one of two specialisations.</p>
+      <p class="verse">Between waves you pick perk cards that bend the run. Between levels, stars buy new towers and tech. Late in the campaign there is a silo with a warhead in it.</p>
+      <ul class="facts" aria-label="In short">
+        <li>24 levels</li><li>9 towers</li><li>18 specialisations</li><li>36 perk cards</li><li>3 bosses</li>
+      </ul>
+    </div>
+    <div class="par" style="--d:-.08" data-depth="-.08">
+      <figure class="phone rv">
+        <video id="preview" muted loop playsinline preload="none" poster="assets/video/preview.webp" width="600" height="1300" aria-label="Gameplay: towers hold the road against waves from the rift, a boss fight and a warhead.">
+          <source src="assets/video/preview.hevc.mp4" type='video/mp4; codecs="hvc1,mp4a.40.2"'>
+          <source src="assets/video/preview.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="sound" id="sound" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg>
+          <span>Sound on</span>
+        </button>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- screenshots from the game as it runs (tools/capture.sh). Tap for the big picture. -->
+<section class="shots" aria-labelledby="shots-h">
+  <header class="rv">
+    <p class="eyebrow">In the game</p>
+    <h2 id="shots-h">Short levels. <em>Loud endings.</em></h2>
+  </header>
+  <div class="cols">
+    <div class="col">
+      <button class="shot" type="button" style="--n:0" data-full="assets/img/shots/01_boss@2x.webp" aria-label="Show larger: The Hive Tyrant comes down the road."><img src="assets/img/shots/01_boss.webp" srcset="assets/img/shots/01_boss.webp 443w, assets/img/shots/01_boss@2x.webp 886w" sizes="(min-width:700px) 340px, 46vw" width="443" height="960" alt="The Hive Tyrant comes down the road." loading="lazy"></button>
+      <button class="shot" type="button" style="--n:3" data-full="assets/img/shots/04_armory@2x.webp" aria-label="Show larger: The Armory: stars buy towers and tech."><img src="assets/img/shots/04_armory.webp" srcset="assets/img/shots/04_armory.webp 443w, assets/img/shots/04_armory@2x.webp 886w" sizes="(min-width:700px) 340px, 46vw" width="443" height="960" alt="The Armory: stars buy towers and tech." loading="lazy"></button>
+    </div>
+    <div class="col">
+      <button class="shot" type="button" style="--n:1" data-full="assets/img/shots/02_nuke@2x.webp" aria-label="Show larger: The Nuke Silo fires once every ten seconds."><img src="assets/img/shots/02_nuke.webp" srcset="assets/img/shots/02_nuke.webp 443w, assets/img/shots/02_nuke@2x.webp 886w" sizes="(min-width:700px) 340px, 46vw" width="443" height="960" alt="The Nuke Silo fires once every ten seconds." loading="lazy"></button>
+      <button class="shot" type="button" style="--n:4" data-full="assets/img/shots/05_perks@2x.webp" aria-label="Show larger: Pick one of three perk cards."><img src="assets/img/shots/05_perks.webp" srcset="assets/img/shots/05_perks.webp 443w, assets/img/shots/05_perks@2x.webp 886w" sizes="(min-width:700px) 340px, 46vw" width="443" height="960" alt="Pick one of three perk cards." loading="lazy"></button>
+    </div>
+    <div class="col">
+      <button class="shot" type="button" style="--n:2" data-full="assets/img/shots/03_map@2x.webp" aria-label="Show larger: 24 levels in three worlds."><img src="assets/img/shots/03_map.webp" srcset="assets/img/shots/03_map.webp 443w, assets/img/shots/03_map@2x.webp 886w" sizes="(min-width:700px) 340px, 46vw" width="443" height="960" alt="24 levels in three worlds." loading="lazy"></button>
+      <button class="shot" type="button" style="--n:5" data-full="assets/img/shots/06_storm@2x.webp" aria-label="Show larger: Tesla coils and missiles hold the road."><img src="assets/img/shots/06_storm.webp" srcset="assets/img/shots/06_storm.webp 443w, assets/img/shots/06_storm@2x.webp 886w" sizes="(min-width:700px) 340px, 46vw" width="443" height="960" alt="Tesla coils and missiles hold the road." loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="get" aria-labelledby="get-h">
+  <div class="bits" aria-hidden="true">
+    <img class="bit par" src="assets/img/towers/blaster.webp" srcset="assets/img/towers/blaster.webp 1x, assets/img/towers/blaster@2x.webp 2x" alt="" loading="lazy" style="--d:0.3;--s:84px;--r:-12deg;left:9%;top:4%" data-depth="0.3">
+    <img class="bit par w" src="assets/img/towers/gravity.webp" srcset="assets/img/towers/gravity.webp 1x, assets/img/towers/gravity@2x.webp 2x" alt="" loading="lazy" style="--d:0.5;--s:104px;--r:9deg;right:10%;top:30%" data-depth="0.5">
+  </div>
+  <img class="icon rv" src="assets/img/icon.webp" srcset="assets/img/icon.webp 1x, assets/img/icon@2x.webp 2x" width="112" height="112" alt="" loading="lazy">
+  <h2 id="get-h" class="rv">The Core won’t <em>hold itself</em></h2>
+  <p class="free rv">Free to play, with a few ads. One small purchase removes the banner and the full-screen ads for good.</p>
+  <div class="ctas rv">
+    <a class="store" href="#" data-store="ios"><img src="assets/img/badges/app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
+  </div>
+  <p class="hint rv" data-soon>Coming soon to iPhone</p>
+</section>
+</main>
+
+<dialog id="big" aria-label="Enlarged view"><img alt=""><button type="button" aria-label="Close">×</button></dialog>
+
+<footer>
+  <a href="support.html">Support and FAQ</a>
+  <a href="privacy.html">Privacy policy</a>
+  <a href="terms.html">Terms of use</a>
+  <a href="mailto:hello@flipware.se">Contact</a>
+  <span>© 2026 Flipware, Sweden</span>
+</footer>
+</body>
+</html>
