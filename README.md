@@ -1,6 +1,6 @@
 # Neon Rift: the public website
 
-The site for the tower defense game Neon Rift (iPhone), published with GitHub Pages at
+The site for the tower defense game Neon Rift (iPhone, and Android on its way), published with GitHub Pages at
 <https://ftronnbe.github.io/neon-rift-public-web/>. The privacy policy the App Store and AdMob point to is
 <https://ftronnbe.github.io/neon-rift-public-web/privacy.html>.
 
@@ -25,12 +25,30 @@ because the site lives in a folder (`/neon-rift-public-web/`), not at the root o
 Settings > Pages > Build and deployment: **Deploy from a branch**, branch **main**, folder **/ (root)**. A push to `main`
 is live a minute later.
 
-## Launch day
+## Launch day, iPhone
 
-1. `main.js`: put the App Store address in `LINKS.ios` and set `LIVE.ios` to `true`. The badges then link, and "Coming soon
-   to iPhone" becomes "Free on iPhone".
+1. `main.js`: put the App Store address in `LINKS.ios` and set `LIVE.ios` to `true`. The badges then link, and the line under
+   them says "Free on iPhone" (it knows about both stores).
 2. Add `<meta name="apple-itunes-app" content="app-id=...">` to every page's head, for Safari's banner.
 3. `index.html`: the description still says "Coming soon".
+
+## Launch day, Android
+
+The edit, in `main.js`: put the listing's address in `LINKS.android` and set `LIVE.android` to `true`:
+
+```js
+const LINKS = { ios: "", android: "https://play.google.com/store/apps/details?id=com.tronnberg.neonrift" };
+const LIVE = { ios: false, android: true };
+```
+
+(Leave the `ios` values as they are that day.) The plain "Coming to Google Play" buttons then link and say "Now on Google
+Play", and the line under them changes. For Google's official badge, put its artwork (SVG, from Google's badge page) in
+`assets/img/badges/google-play.svg` in the same commit: it takes the button's place by itself. Its rules require a link to a live
+listing, so do not add it before. It is drawn as tall as Apple's badge; if the file has empty space around the badge, crop its
+`viewBox` first.
+
+Then the text that a person has to change: "Which devices can I play on?" in `support.html` says the Android version is not out
+yet, and the description in `index.html` says "Coming soon".
 
 ## Rebuilding the assets
 
@@ -55,4 +73,5 @@ folder for the size of the recording (it removes it again).
 ## Text
 
 The studio is Flipware (Sweden) and the contact address on every page is the studio's. The fonts are Oxanium and Saira
-Condensed, both under the SIL Open Font License. The App Store badge is Apple's own artwork.
+Condensed, both under the SIL Open Font License. The App Store badge is Apple's own artwork; the Google Play button
+is our own until the listing is live.

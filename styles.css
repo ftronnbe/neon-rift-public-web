@@ -52,8 +52,12 @@ h2 em, .tagline em { font-style: normal; color: var(--cyan); text-shadow: 0 0 .6
 .store img { height: 54px; width: auto; }
 .store:hover { transform: translateY(-2px) scale(1.04); filter: drop-shadow(0 10px 20px rgba(34, 230, 255, .35)); }
 .store.soon-link { cursor: default; }
+/* Google Play, until its listing is live: our own plain button, as tall and as round as Apple's badge (main.js) */
+.store.play { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; height: 54px; padding: 0 20px; text-align: left; text-decoration: none; white-space: nowrap;
+  color: #fff; font: 700 1.25rem/1.1 "Oxanium", sans-serif; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(120deg, var(--cyan), var(--violet)) border-box; border: 1.5px solid transparent; }
+.store.play small { font: 600 .78rem/1.2 "Saira", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
 .store.soon-link:hover { transform: none; filter: none; }
-.hint { margin-top: .8rem; font: 600 1rem/1.3 "Saira", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.hint { margin-top: .8rem; text-wrap: balance; font: 600 1rem/1.3 "Saira", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .filmctl { position: absolute; z-index: 3; right: calc(env(safe-area-inset-right) + 14px); top: calc(env(safe-area-inset-top) + 14px); width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(5, 7, 13, .66); color: #fff; cursor: pointer; display: grid; place-items: center; }
 .filmctl[hidden] { display: none; }
 .filmctl i { width: 10px; height: 12px; border-left: 3px solid; border-right: 3px solid; }
@@ -159,7 +163,7 @@ html.rise .rv.in { opacity: 1; translate: none; }
 .faq details p { margin: 0 0 18px; color: var(--muted); }
 
 @media (max-width: 720px) { body { font-size: 16px; } }
-@media (max-width: 420px) { .store img { height: 46px; } }
+@media (max-width: 420px) { .store img, .store.play { height: 46px; } .store.play { padding: 0 14px; font-size: 1.1rem; } .store.play small { font-size: .7rem; } .ctas { gap: 10px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   html.rise .rv { opacity: 1; translate: none; }

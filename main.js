@@ -1,15 +1,29 @@
 // Neon Rift's site: the store link and the start page's motion. No dependencies. Progressive enhancement only:
 // without it everything still reads (stills instead of films).
-// The App Store page. Fill in the link and flip LIVE.ios to true on launch day: until then the badge shows but does nothing,
-// with "Coming soon". (Then also add <meta name="apple-itunes-app" content="app-id=..."> to every page for Safari's banner.)
-const LINKS = { ios: "" };
-const LIVE = { ios: false };
+// The store pages. On a store's launch day: fill in its link and flip its LIVE to true. Until then its button shows but does
+// nothing, with "Coming soon". (iPhone: then also add <meta name="apple-itunes-app" content="app-id=..."> to every page for
+// Safari's banner. Android: Google's official badge may only be used with a live listing, so the page has a plain button of our
+// own; once live, the badge takes its place if its file is there: PLAY_BADGE. README, "Launch day".)
+const LINKS = { ios: "", android: "" };
+const LIVE = { ios: false, android: false };
+const PLAY_BADGE = "assets/img/badges/google-play.svg";
+const SOON = { ios: "Coming soon to the App Store", android: "Coming to Google Play" };
+const live = (k) => !!(LIVE[k] && LINKS[k]);
 document.querySelectorAll("[data-store]").forEach((a) => {
   const k = a.dataset.store;
-  if (LIVE[k] && LINKS[k]) { a.href = LINKS[k]; a.rel = "noopener"; }
-  else { a.classList.add("soon-link"); a.removeAttribute("href"); a.setAttribute("role", "img"); a.setAttribute("aria-label", "Coming soon to the App Store"); }
+  if (!live(k)) { a.classList.add("soon-link"); a.removeAttribute("href"); a.setAttribute("role", "img"); a.setAttribute("aria-label", SOON[k]); return; }
+  a.href = LINKS[k]; a.rel = "noopener";
+  if (k === "android") {
+    a.querySelector("small").textContent = "Now on";
+    const badge = new Image();
+    badge.alt = "Get it on Google Play";
+    badge.onload = () => { a.classList.remove("play"); a.replaceChildren(badge); };
+    badge.src = PLAY_BADGE;
+  }
 });
-document.querySelectorAll("[data-soon]").forEach((p) => { p.textContent = LIVE.ios ? "Free on iPhone" : "Coming soon to iPhone"; });
+const HINT = live("ios") ? (live("android") ? "Free on iPhone and Android" : "Free on iPhone, coming to Android")
+  : (live("android") ? "Free on Android, coming soon to iPhone" : "Coming soon to iPhone and Android");
+document.querySelectorAll("[data-soon]").forEach((p) => { p.textContent = HINT; });
 
 const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
