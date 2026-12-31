@@ -64,6 +64,7 @@ tools/media.sh          # raw/*.avi -> assets/video (the film in two shapes, the
 
 ```bash
 python3 tools/build.py  # fonts, icon, towers, screenshots and the link preview -> assets/
+python3 tools/build.py icon  # only the icon, after the game got a new one
 ```
 
 Needs `godot`, `ffmpeg` (with libx264 and libx265), `cwebp`, and Python with Pillow and fontTools (with brotli).

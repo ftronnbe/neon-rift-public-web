@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the site's fonts and pictures from the game's own art (re-run after the art changes).
    python3 tools/build.py [--game ../TowerDefense]
+   python3 tools/build.py icon                        only the icon (favicon.png and assets/img/icon*.webp, apple-touch-icon.png)
 Fonts: WOFF2 subsets of the game's Oxanium and Saira Condensed (both OFL). Pictures: WebP at 1x and 2x.
 Screenshots come from raw/shots/*.png (tools/capture.sh; raw/ is not tracked). Films: tools/media.sh."""
 import glob, os, sys
@@ -30,11 +31,15 @@ def fonts():
                      "--output-file=" + os.path.join(OUT, "fonts", out)])
 
 
+def icon():
+    """The game's icon as a full square (the pages round its corners): since 2026-12-31 the visor, before that the Leviathan's face."""
+    im = Image.open(os.path.join(GAME, "assets/icon/icon_1024.png")).convert("RGB")
+    webp(im, os.path.join(OUT, "img/icon.webp"), [256, 512])
+    im.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "img/apple-touch-icon.png"))
+    im.resize((64, 64), Image.LANCZOS).save(os.path.join(ROOT, "favicon.png"))
+
+
 def images():
-    icon = Image.open(os.path.join(GAME, "marketing/icon/option_a.png")).convert("RGB")
-    webp(icon, os.path.join(OUT, "img/icon.webp"), [256, 512])
-    icon.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "img/apple-touch-icon.png"))
-    icon.resize((64, 64), Image.LANCZOS).save(os.path.join(ROOT, "favicon.png"))
     for name, src in TOWERS.items():
         im = Image.open(os.path.join(GAME, "ui/art/tower", src + ".png")).convert("RGBA")
         im = im.crop(im.getbbox())
@@ -65,5 +70,6 @@ def og():
 
 
 if __name__ == "__main__":
-    fonts(); images(); og()
+    if "icon" in sys.argv[1:]: icon()                 # only the icon, after the game got a new one
+    else: fonts(); icon(); images(); og()
     print("built into", OUT)
